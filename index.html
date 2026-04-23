@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Written Exam · Unit 4 · This is fun!</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#1E293B; --muted:#64748B; --border:#CBD5E1; --bg:#F8F9FF; --card:#fff;
+    --blue:#2563EB; --blue-l:#DBEAFE; --blue-d:#1E40AF;
+    --green:#059669; --green-l:#D1FAE5; --green-d:#065F46;
+    --purple:#7C3AED; --purple-l:#EDE9FE; --purple-d:#5B21B6;
+    --amber:#D97706; --amber-l:#FEF3C7; --amber-d:#92400E;
+    --pink:#DB2777; --pink-l:#FCE7F3; --pink-d:#9D174D;
+    --red:#DC2626; --red-l:#FEE2E2;
+    --teal:#0D9488; --teal-l:#CCFBF1; --teal-d:#0F766E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);}
+
+  .cover{background:linear-gradient(135deg,#0F172A 0%,#1E3A5F 55%,#0D9488 100%);padding:40px 28px 44px;position:relative;overflow:hidden;}
+  .cover::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 35%,rgba(13,148,136,.4) 0%,transparent 55%);}
+  .cover-inner{max-width:860px;margin:0 auto;position:relative;}
+  .school-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px;}
+  .school-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.85);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:20px;}
+  .exam-badge{background:#FCD34D;color:#92400E;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:20px;}
+  .cover h1{font-family:'Fredoka One',cursive;font-size:clamp(28px,5vw,52px);color:#fff;line-height:1.05;margin-bottom:6px;}
+  .cover h1 span{color:#5EEAD4;}
+  .cover-sub{color:rgba(255,255,255,.75);font-size:14px;font-weight:700;margin-bottom:22px;}
+  .student-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+  .sfield{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 16px;}
+  .sfield label{display:block;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:4px;}
+  .sfield input{background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,.35);width:100%;color:white;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;outline:none;padding:2px 0;}
+  .sfield input::placeholder{color:rgba(255,255,255,.35);}
+  .score-total{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 18px;text-align:center;}
+  .score-total label{display:block;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2px;}
+  .score-val{font-family:'Fredoka One',cursive;font-size:32px;color:#5EEAD4;line-height:1;}
+  .score-total span{color:rgba(255,255,255,.5);font-size:14px;font-weight:700;}
+
+  .instr-bar{background:white;border-bottom:2px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.05);position:sticky;top:0;z-index:40;}
+  .instr-chip{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--muted);}
+  .instr-chip span{font-size:16px;}
+  .prog-wrap{flex:1;min-width:140px;display:flex;align-items:center;gap:8px;}
+  .prog-track{flex:1;height:7px;background:#E2E8F0;border-radius:4px;overflow:hidden;}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:4px;transition:width .4s;}
+  .prog-pts{font-size:13px;font-weight:900;color:var(--teal);white-space:nowrap;}
+
+  .page{max-width:860px;margin:0 auto;padding:28px 16px 60px;}
+
+  .section-div{display:flex;align-items:center;gap:14px;margin:32px 0 18px;}
+  .sec-num{font-family:'Fredoka One',cursive;font-size:36px;line-height:1;flex-shrink:0;}
+  .sec-info h2{font-size:18px;font-weight:900;line-height:1.1;}
+  .sec-info p{font-size:13px;color:var(--muted);font-weight:600;margin-top:2px;}
+  .sec-pts{margin-left:auto;text-align:right;flex-shrink:0;}
+  .sec-pts strong{display:block;font-family:'Fredoka One',cursive;font-size:22px;}
+  .sec-pts span{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+
+  .ex{background:var(--card);border-radius:16px;margin-bottom:20px;overflow:hidden;border:1.5px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.05);}
+  .ex-hd{display:flex;align-items:center;gap:10px;padding:13px 20px;border-bottom:1.5px solid var(--border);}
+  .ex-letter{width:30px;height:30px;border-radius:8px;color:white;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .ex-hd h3{font-size:14px;font-weight:800;flex:1;line-height:1.3;}
+  .ex-pts-tag{font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;background:var(--bg);color:var(--muted);}
+  .ex-body{padding:20px 22px;}
+  .inst{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:16px;line-height:1.6;padding:10px 14px;background:var(--bg);border-radius:8px;border-left:3px solid var(--border);}
+
+  .read-passage{background:linear-gradient(135deg,#F0FDFA,#CCFBF1);border:2px solid #5EEAD4;border-radius:14px;padding:20px 22px;margin-bottom:20px;}
+  .read-passage h4{font-family:'Fredoka One',cursive;font-size:20px;color:var(--teal-d);margin-bottom:4px;}
+  .read-loc{font-size:11px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+  .read-passage p{font-size:14px;font-weight:600;color:var(--ink);line-height:1.9;}
+  .read-passage p+p{margin-top:10px;}
+  .hi{background:#FEF3C7;border-radius:3px;padding:1px 3px;}
+
+  .fl{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:13px;font-size:14px;font-weight:600;line-height:2.2;}
+  .fn{width:24px;height:24px;background:var(--teal);color:white;border-radius:50%;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .b{min-width:100px;border:none;border-bottom:2.5px solid var(--teal);padding:2px 8px;background:var(--teal-l);border-radius:6px 6px 0 0;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--teal-d);outline:none;transition:all .15s;}
+  .b:focus{border-color:var(--blue);background:var(--blue-l);color:var(--blue-d);}
+  .b.ok{border-color:var(--green)!important;background:var(--green-l)!important;color:var(--green-d)!important;}
+  .b.no{border-color:var(--red)!important;background:var(--red-l)!important;color:var(--red)!important;}
+  .b.sm{min-width:70px;}
+  .b.lg{min-width:150px;}
+  .b.xl{min-width:190px;}
+
+  .mc{margin-bottom:16px;padding:13px 16px;background:#F8FFFD;border-radius:11px;border:1.5px solid var(--border);}
+  .mc-q{font-size:14px;font-weight:700;margin-bottom:10px;line-height:1.5;}
+  .mc-opts{display:flex;flex-wrap:wrap;gap:7px;}
+  .mc-opt{padding:7px 15px;border:2px solid var(--border);border-radius:10px;background:white;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+  .mc-opt:hover{border-color:var(--teal);color:var(--teal-d);background:var(--teal-l);}
+  .mc-opt.ok{border-color:var(--green);background:var(--green-l);color:var(--green-d);}
+  .mc-opt.no{border-color:var(--red);background:var(--red-l);color:var(--red);}
+  .mc-opt.rev{border-color:var(--green);background:var(--green-l);color:var(--green-d);opacity:.55;}
+
+  .tf{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;border:1.5px solid var(--border);margin-bottom:9px;background:white;transition:all .2s;}
+  .tf.ok{background:var(--green-l);border-color:var(--green);}
+  .tf.no{background:var(--red-l);border-color:var(--red);}
+  .tf-num{font-size:11px;font-weight:900;color:var(--muted);width:18px;flex-shrink:0;}
+  .tf-q{flex:1;font-size:13px;font-weight:700;line-height:1.5;}
+  .tf-btns{display:flex;gap:6px;flex-shrink:0;}
+  .tf-b{padding:5px 12px;border-radius:8px;border:2px solid;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;background:white;transition:all .2s;}
+  .tf-b.T{border-color:var(--green);color:var(--green);}
+  .tf-b.T:hover,.tf-b.T.sel{background:var(--green);color:white;}
+  .tf-b.F{border-color:var(--red);color:var(--red);}
+  .tf-b.F:hover,.tf-b.F.sel{background:var(--red);color:white;}
+  .tf-icon{font-size:16px;}
+
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px;}
+  .match-col{display:flex;flex-direction:column;gap:7px;}
+  .mi{padding:9px 13px;border-radius:10px;border:2px solid var(--border);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;background:white;text-align:center;}
+  .mi:hover{transform:scale(1.02);}
+  .mi.selL{border-color:var(--amber);background:var(--amber-l);color:var(--amber-d);}
+  .mi.selR{border-color:var(--amber);background:var(--amber-l);color:var(--amber-d);}
+  .mi.matched{border-color:var(--green);background:var(--green-l);color:var(--green-d);pointer-events:none;}
+  .mi.wrong{border-color:var(--red);background:var(--red-l);color:var(--red);}
+
+  .reorder-q{margin-bottom:16px;padding:14px;background:#F0FDFA;border-radius:11px;border:1.5px solid #5EEAD4;}
+  .reorder-num{font-size:11px;font-weight:800;color:var(--muted);margin-bottom:8px;}
+  .reorder-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+  .rchip{padding:6px 12px;border:2px solid var(--blue);background:var(--blue-l);border-radius:20px;font-size:13px;font-weight:800;color:var(--blue-d);cursor:pointer;transition:all .2s;user-select:none;}
+  .rchip:hover{background:var(--blue);color:white;}
+  .rchip.placed{opacity:.3;pointer-events:none;text-decoration:line-through;}
+  .answer-line{min-height:34px;padding:5px 12px;border:2px dashed var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:700;background:white;cursor:pointer;margin-bottom:6px;}
+  .answer-line.has{border-style:solid;border-color:var(--teal);}
+  .placed-chip{padding:4px 10px;background:var(--teal-l);border:1.5px solid var(--teal);border-radius:16px;font-size:13px;font-weight:800;color:var(--teal-d);cursor:pointer;}
+  .placed-chip:hover{background:var(--red-l);border-color:var(--red);color:var(--red);}
+
+  .ability-chart{width:100%;border-collapse:collapse;margin-bottom:18px;border-radius:11px;overflow:hidden;border:2px solid var(--border);}
+  .ability-chart th{background:#1E293B;color:white;padding:8px 12px;font-size:12px;font-weight:800;text-align:center;}
+  .ability-chart th:first-child{text-align:left;}
+  .ability-chart td{padding:9px 12px;font-size:13px;font-weight:700;text-align:center;border-top:1px solid var(--border);}
+  .ability-chart td:first-child{text-align:left;font-weight:800;background:#F8FAFF;}
+  .ability-chart tr:nth-child(even) td{background:#F8FAFF;}
+  .ability-chart tr:nth-child(even) td:first-child{background:#EFF6FF;}
+  .can-y{color:var(--green);font-size:18px;}
+  .can-n{color:var(--red);font-size:18px;}
+
+  .bank{display:flex;flex-wrap:wrap;gap:7px;background:var(--teal-l);border:1.5px dashed var(--teal);border-radius:10px;padding:11px 14px;margin-bottom:16px;}
+  .wt{background:white;border:1.5px solid var(--teal);color:var(--teal-d);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;}
+
+  textarea{width:100%;border:2px solid var(--border);border-radius:10px;padding:10px 12px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;outline:none;resize:vertical;color:var(--ink);}
+  textarea:focus{border-color:var(--teal);}
+
+  .chk{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:11px;border:none;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;color:white;margin-top:14px;transition:all .2s;}
+  .chk:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.18);}
+  .chk:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+  .chk.blue{background:var(--blue);}
+  .chk.green{background:var(--green);}
+  .chk.purple{background:var(--purple);}
+  .chk.pink{background:var(--pink);}
+  .chk.amber{background:var(--amber);}
+  .chk.teal{background:var(--teal);}
+
+  .fb{margin-top:10px;padding:10px 14px;border-radius:9px;font-size:13px;font-weight:700;display:none;animation:pop .3s;}
+  .fb.show{display:block;}
+  .fb.good{background:var(--green-l);color:var(--green-d);border:1.5px solid var(--green);}
+  .fb.bad{background:var(--red-l);color:var(--red);border:1.5px solid var(--red);}
+  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+
+  .gram-box{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:2px solid #93C5FD;border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:13px;font-weight:700;color:var(--blue-d);line-height:1.8;}
+  .gram-box strong{font-size:15px;display:block;margin-bottom:6px;color:var(--blue-d);}
+  .gram-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+  .gram-cell{background:white;border-radius:8px;padding:8px 12px;border:1.5px solid #BFDBFE;font-size:12px;}
+  .gram-cell .label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);display:block;margin-bottom:3px;}
+
+  .submit-wrap{background:linear-gradient(135deg,#0F172A,#0D3B4F);border-radius:18px;padding:28px;text-align:center;margin-top:20px;}
+  .submit-wrap h3{font-family:'Fredoka One',cursive;font-size:22px;color:white;margin-bottom:8px;}
+  .submit-wrap p{color:rgba(255,255,255,.65);font-size:13px;font-weight:700;margin-bottom:20px;}
+  .submit-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;border-radius:14px;border:none;background:linear-gradient(135deg,#0D9488,#059669);color:white;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;cursor:pointer;transition:all .25s;box-shadow:0 4px 20px rgba(13,148,136,.4);}
+  .submit-btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(13,148,136,.55);}
+  .submit-btn:disabled{background:#64748B;cursor:not-allowed;transform:none;box-shadow:none;}
+  .submit-status{margin-top:16px;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:700;display:none;}
+  .submit-status.sending{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);display:block;}
+  .submit-status.sent{background:#D1FAE5;color:#065F46;display:block;}
+  .submit-status.error{background:#FEE2E2;color:#991B1B;display:block;}
+
+  .final{background:linear-gradient(135deg,#0F172A,#0D3B4F);border-radius:18px;padding:28px;text-align:center;margin-top:28px;}
+  .final h3{font-family:'Fredoka One',cursive;font-size:24px;color:white;margin-bottom:12px;}
+  .final-score{font-family:'Fredoka One',cursive;font-size:64px;color:#5EEAD4;line-height:1;}
+  .final-out{font-size:15px;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:18px;}
+  .grade-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .gchip{padding:8px 16px;border-radius:10px;font-size:12px;font-weight:800;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);}
+  .gchip.on{background:rgba(94,234,212,.18);border-color:#5EEAD4;color:#5EEAD4;}
+
+  .print-btn{display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--teal),var(--blue));color:white;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;margin:0 auto 24px;transition:all .2s;}
+  .print-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,148,136,.35);}
+  .setup-banner{background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:2px solid #F59E0B;border-radius:12px;padding:14px 18px;margin:16px auto;max-width:860px;font-size:13px;font-weight:700;color:#92400E;display:flex;align-items:flex-start;gap:10px;}
+  .setup-banner span{font-size:20px;flex-shrink:0;}
+  .sep{height:1.5px;background:var(--border);margin:16px 0;}
+  .note{font-size:12px;font-style:italic;color:var(--muted);font-weight:600;margin-top:6px;}
+  code{background:#F1F5F9;border-radius:4px;padding:1px 5px;font-size:12px;color:var(--ink);}
+  @media print{.instr-bar,.print-btn,.chk,.final,.submit-wrap,.setup-banner{display:none!important;}body{background:white;}.ex{box-shadow:none;break-inside:avoid;}}
+  @media(max-width:520px){.match-grid{grid-template-columns:1fr}.student-fields{grid-template-columns:1fr}.gram-row{grid-template-columns:1fr}}
+
+  /* ─── ANTI-CHEAT: WARNING MODAL ─── */
+  #warn-modal{
+    display:none;position:fixed;inset:0;z-index:9000;
+    background:rgba(0,0,0,.75);backdrop-filter:blur(4px);
+    align-items:center;justify-content:center;
+  }
+  #warn-modal.show{display:flex;}
+  .warn-box{
+    background:white;border-radius:20px;padding:36px 32px;max-width:480px;width:90%;
+    text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);
+    animation:warnPop .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes warnPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  .warn-icon{font-size:56px;margin-bottom:14px;display:block;}
+  .warn-box h2{font-family:'Fredoka One',cursive;font-size:26px;margin-bottom:10px;}
+  .warn-box h2.w1{color:#D97706;}
+  .warn-box h2.w2{color:#DC2626;}
+  .warn-box p{font-size:14px;font-weight:700;color:#64748B;line-height:1.7;margin-bottom:20px;}
+  .warn-count{display:inline-block;font-size:13px;font-weight:900;padding:6px 16px;border-radius:20px;margin-bottom:20px;}
+  .warn-count.w1{background:#FEF3C7;color:#D97706;border:2px solid #FCD34D;}
+  .warn-count.w2{background:#FEE2E2;color:#DC2626;border:2px solid #FCA5A5;}
+  .warn-dots{display:flex;justify-content:center;gap:10px;margin-bottom:18px;}
+  .warn-dot{width:18px;height:18px;border-radius:50%;border:2px solid #CBD5E1;background:#F1F5F9;transition:all .3s;}
+  .warn-dot.used.w1{background:#D97706;border-color:#D97706;}
+  .warn-dot.used.w2{background:#DC2626;border-color:#DC2626;}
+  .warn-last-msg{background:#FEE2E2;border:1.5px solid #FCA5A5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;color:#DC2626;margin-bottom:20px;}
+  .warn-btn{padding:12px 32px;border-radius:12px;border:none;color:white;font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;cursor:pointer;transition:all .2s;}
+  .warn-btn.w1{background:#D97706;}
+  .warn-btn.w1:hover{background:#B45309;transform:translateY(-2px);}
+  .warn-btn.w2{background:#DC2626;}
+  .warn-btn.w2:hover{background:#B91C1C;transform:translateY(-2px);}
+
+  /* ─── ANTI-CHEAT: SUSPENDED SCREEN ─── */
+  #suspended-screen{
+    display:none;position:fixed;inset:0;z-index:9999;
+    background:linear-gradient(135deg,#0F172A 0%,#450A0A 60%,#7F1D1D 100%);
+    align-items:center;justify-content:center;flex-direction:column;
+    text-align:center;padding:32px;
+  }
+  #suspended-screen.show{display:flex;}
+  .sus-icon{font-size:80px;margin-bottom:20px;filter:drop-shadow(0 0 20px rgba(239,68,68,.6));animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .sus-box{max-width:520px;width:100%;}
+  .sus-box h1{font-family:'Fredoka One',cursive;font-size:clamp(28px,6vw,46px);color:#FCA5A5;margin-bottom:12px;line-height:1.1;}
+  .sus-box .sus-sub{font-size:16px;font-weight:800;color:rgba(255,255,255,.7);margin-bottom:28px;line-height:1.7;}
+  .sus-detail{background:rgba(239,68,68,.15);border:2px solid rgba(239,68,68,.4);border-radius:14px;padding:20px 24px;margin-bottom:24px;text-align:left;}
+  .sus-detail p{font-size:13px;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .sus-detail p:last-child{margin-bottom:0;}
+  .sus-detail span.lbl{color:#FCA5A5;font-weight:900;min-width:100px;display:inline-block;}
+  .sus-stamp{display:inline-block;border:3px solid #EF4444;border-radius:12px;padding:10px 28px;color:#EF4444;font-family:'Fredoka One',cursive;font-size:22px;letter-spacing:3px;transform:rotate(-3deg);margin-bottom:24px;text-transform:uppercase;}
+  .sus-note{font-size:12px;font-weight:700;color:rgba(255,255,255,.35);line-height:1.6;}
+</style>
+</head>
+<body>
+
+<!-- ─── SETUP BANNER ─── -->
+
+
+<!-- ─── WARNING MODAL ─── -->
+<div id="warn-modal">
+  <div class="warn-box">
+    <span class="warn-icon" id="warn-icon">⚠️</span>
+    <h2 id="warn-title" class="w1">¡Advertencia!</h2>
+
+    <!-- dots indicator -->
+    <div class="warn-dots">
+      <div class="warn-dot" id="dot1"></div>
+      <div class="warn-dot" id="dot2"></div>
+    </div>
+
+    <div class="warn-count w1" id="warn-count-badge">Advertencia 1 de 2</div>
+
+    <p id="warn-body">Saliste de la pestaña del examen.<br>Esto <strong>no está permitido</strong> durante la evaluación.</p>
+
+    <div class="warn-last-msg" id="warn-last-msg" style="display:none">
+      🚨 Esta es tu <strong>ÚLTIMA advertencia</strong>.<br>Si vuelves a salir, tu examen quedará <strong>SUSPENDIDO</strong> permanentemente.
+    </div>
+
+    <button class="warn-btn w1" id="warn-close-btn" onclick="closeWarning()">Entendido — volver al examen</button>
+  </div>
+</div>
+
+<!-- ─── SUSPENDED SCREEN ─── -->
+<div id="suspended-screen">
+  <div class="sus-box">
+    <div class="sus-icon">🚫</div>
+    <h1>Examen Suspendido</h1>
+    <p class="sus-sub">Tu examen fue suspendido automáticamente por<br>abandonar la pestaña durante la evaluación.</p>
+    <div class="sus-detail">
+      <p><span class="lbl">Estudiante:</span> <span id="sus-name">—</span></p>
+      <p><span class="lbl">Clase:</span> <span id="sus-class">—</span></p>
+      <p><span class="lbl">Hora:</span> <span id="sus-time">—</span></p>
+      <p><span class="lbl">Motivo:</span> Salida de pestaña detectada (3 veces)</p>
+    </div>
+    <div class="sus-stamp">Suspendido</div>
+    <p class="sus-note">Esta pantalla no puede cerrarse.<br>Por favor avisa a tu profesor/a para que registre la incidencia.</p>
+  </div>
+</div>
+
+<!-- ─── COVER ─── -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="school-line">
+      <span class="school-badge">Metro Starter · Unit 4</span>
+      <span class="exam-badge">✏️ Written Exam</span>
+    </div>
+    <h1>This is <span>fun!</span><br>Written Exam</h1>
+    <p class="cover-sub">Vocabulary · Reading · Grammar: <em>like</em> · Grammar: <em>can</em> · Writing &nbsp;·&nbsp; No speaking · No listening</p>
+    <div class="student-fields">
+      <div class="sfield"><label>Student name</label><input type="text" id="student-name" placeholder="Write your full name..."></div>
+      <div class="sfield"><label>Date</label><input type="text" id="student-date" placeholder="dd / mm / yyyy"></div>
+      <div class="sfield"><label>Class</label><input type="text" id="student-class" placeholder="Your class..."></div>
+      <div class="score-total"><label>Total score</label><div class="score-val" id="total-disp">0</div><span>/ 70 pts</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TOP BAR ─── -->
+<div class="instr-bar">
+  <div class="instr-chip"><span>⏱</span> ~50 minutes</div>
+  <div class="instr-chip"><span>📖</span> Reading + Grammar</div>
+  <div class="instr-chip"><span>✍️</span> 5 sections</div>
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+    <div class="prog-pts" id="pts-disp">0 / 70</div>
+  </div>
+</div>
+
+
+<div class="page">
+
+<!-- SECTION 1 · VOCABULARY -->
+<div class="section-div">
+  <div class="sec-num" style="color:var(--blue)">1</div>
+  <div class="sec-info">
+    <h2 style="color:var(--blue-d)">Vocabulary</h2>
+    <p>Interests · Ability verbs · Word choice</p>
+  </div>
+  <div class="sec-pts"><strong style="color:var(--blue)">16</strong><span>points</span></div>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--blue)">A</div>
+    <h3>Write the correct interest word under each emoji. Use the word bank.</h3>
+    <span class="ex-pts-tag">8 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="bank">
+      <span class="wt">fashion</span><span class="wt">gaming</span><span class="wt">magazines</span>
+      <span class="wt">messaging</span><span class="wt">movies</span><span class="wt">music</span>
+      <span class="wt">shopping</span><span class="wt">sports</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-bottom:6px">
+      <div style="border:2px solid var(--border);border-radius:11px;padding:12px 6px 8px;text-align:center;background:white">
+        <div style="font-size:30px;margin-bottom:6px">🎮</div>
+        <input class="b" style="width:100%;min-width:0;font-size:11px;text-align:center" data-a="gaming" data-ex="1a" placeholder="...">
+      </div>
+      <div style="border:2px solid var(--border);border-radius:11px;padding:12px 6px 8px;text-align:center;background:white">
+        <div style="font-size:30px;margin-bottom:6px">🎵</div>
+        <input class="b" style="width:100%;min-width:0;font-size:11px;text-align:center" data-a="music" data-ex="1a" placeholder="...">
+      </div>
+      <div style="border:2px solid var(--border);border-radius:11px;padding:12px 6px 8px;text-align:center;background:white">
+        <div style="font-size:30px;margin-bottom:6px">👗</div>
+        <input class="b" style="width:100%;min-width:0;font-size:11px;text-align:center" data-a="fashion" data-ex="1a" placeholder="...">
+      </div>
+      <div style="border:2px solid var(--border);border-radius:11px;padding:12px 6px 8px;text-align:center;background:white">
+        <div style="font-size:30px;margin-bottom:6px">📱</div>
+        <input class="b" style="width:100%;min-width:0;font-size:11px;text-align:center" data-a="messaging" data-ex="1a" placeholder="...">
+      </div>
+      <div style="border:2px solid var(--border);border-radius:11px;padding:12px 6px 8px;text-align:center;background:white">
+        <div style="font-size:30px;margin-bottom:6px">🎬</div>
+        <input class="b" style="width:100%;min-width:0;font-size:11px;text-align:center" data-a="movies" data-ex="1a" placeholder="...">
+      </div>
+      <div style="border:2px solid var(--border);border-radius:11px;padding:12px 6px 8px;text-align:center;background:white">
+        <div style="font-size:30px;margin-bottom:6px">🛍️</div>
+        <input class="b" style="width:100%;min-width:0;font-size:11px;text-align:center" data-a="shopping" data-ex="1a" placeholder="...">
+      </div>
+      <div style="border:2px solid var(--border);border-radius:11px;padding:12px 6px 8px;text-align:center;background:white">
+        <div style="font-size:30px;margin-bottom:6px">⚽</div>
+        <input class="b" style="width:100%;min-width:0;font-size:11px;text-align:center" data-a="sports" data-ex="1a" placeholder="...">
+      </div>
+      <div style="border:2px solid var(--border);border-radius:11px;padding:12px 6px 8px;text-align:center;background:white">
+        <div style="font-size:30px;margin-bottom:6px">📰</div>
+        <input class="b" style="width:100%;min-width:0;font-size:11px;text-align:center" data-a="magazines" data-ex="1a" placeholder="...">
+      </div>
+    </div>
+    <button class="chk blue" onclick="chkEx(this,'1a')">✅ Check</button>
+    <div class="fb" id="1a-fb"></div>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--blue)">B</div>
+    <h3>Match each ability verb with what you need or use to do it.</h3>
+    <span class="ex-pts-tag">5 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="inst">Click a verb on the left, then click the matching description on the right.</div>
+    <div class="match-grid">
+      <div class="match-col">
+        <div class="mi" onclick="matchGame(this,'bL1')" data-id="bL1" style="background:#EFF6FF;border-color:#93C5FD;font-weight:800;letter-spacing:.5px">🏊 swim</div>
+        <div class="mi" onclick="matchGame(this,'bL2')" data-id="bL2" style="background:#FDF2F8;border-color:#F9A8D4;font-weight:800;letter-spacing:.5px">🎤 sing</div>
+        <div class="mi" onclick="matchGame(this,'bL3')" data-id="bL3" style="background:#FFFBEB;border-color:#FCD34D;font-weight:800;letter-spacing:.5px">🍳 cook</div>
+        <div class="mi" onclick="matchGame(this,'bL4')" data-id="bL4" style="background:#F0FDF4;border-color:#86EFAC;font-weight:800;letter-spacing:.5px">✏️ draw</div>
+        <div class="mi" onclick="matchGame(this,'bL5')" data-id="bL5" style="background:#F5F3FF;border-color:#C4B5FD;font-weight:800;letter-spacing:.5px">🗣️ speak</div>
+      </div>
+      <div class="match-col">
+        <div class="mi" onclick="matchGame(this,'bR1')" data-id="bR1" style="border-style:dashed">🍽️ You do this in the kitchen</div>
+        <div class="mi" onclick="matchGame(this,'bR2')" data-id="bR2" style="border-style:dashed">🎶 You use your voice to make music</div>
+        <div class="mi" onclick="matchGame(this,'bR3')" data-id="bR3" style="border-style:dashed">💧 You move through water with your body</div>
+        <div class="mi" onclick="matchGame(this,'bR4')" data-id="bR4" style="border-style:dashed">🌍 You do this with languages</div>
+        <div class="mi" onclick="matchGame(this,'bR5')" data-id="bR5" style="border-style:dashed">🖊️ You make pictures with a pencil or pen</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--blue)">C</div>
+    <h3>Choose the correct option to complete each sentence.</h3>
+    <span class="ex-pts-tag">3 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="mc" data-sec="1c">
+      <div class="mc-q">1. I'm interested _____ gaming. I play every day!</div>
+      <div class="mc-opts">
+        <button class="mc-opt" onclick="cho(this,false)">on</button>
+        <button class="mc-opt" onclick="cho(this,true)">in</button>
+        <button class="mc-opt" onclick="cho(this,false)">at</button>
+      </div>
+    </div>
+    <div class="mc" data-sec="1c">
+      <div class="mc-q">2. She's a big fan _____ pop music.</div>
+      <div class="mc-opts">
+        <button class="mc-opt" onclick="cho(this,false)">in</button>
+        <button class="mc-opt" onclick="cho(this,false)">at</button>
+        <button class="mc-opt" onclick="cho(this,true)">of</button>
+      </div>
+    </div>
+    <div class="mc" data-sec="1c">
+      <div class="mc-q">3. He _____ like sports at all. They're boring for him.</div>
+      <div class="mc-opts">
+        <button class="mc-opt" onclick="cho(this,false)">don't</button>
+        <button class="mc-opt" onclick="cho(this,true)">doesn't</button>
+        <button class="mc-opt" onclick="cho(this,false)">isn't</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2 · READING -->
+<div class="section-div">
+  <div class="sec-num" style="color:var(--pink)">2</div>
+  <div class="sec-info">
+    <h2 style="color:var(--pink-d)">Reading</h2>
+    <p>Read a blog post and answer the questions</p>
+  </div>
+  <div class="sec-pts"><strong style="color:var(--pink)">18</strong><span>points</span></div>
+</div>
+
+<div class="read-passage">
+  <h4>🌏 All About Me — Hello from Auckland!</h4>
+  <div class="read-loc">📍 Auckland · New Zealand · ✍️ by Zoe, age 14</div>
+  <p>Hi! My name is Zoe and I'm <strong>14</strong> years old. I'm from <strong>Auckland</strong>, New Zealand. I have <span class="hi">lots of interests</span>! I like music a lot — my favorite singer is <strong>Ed Sheeran</strong>. I can play the <strong>piano</strong> and I can sing, but I can't dance. My friends think that's <span class="hi">really funny</span>!</p>
+  <p>I'm also interested in <strong>gaming</strong>. My favorite game is <strong>Minecraft</strong>. I play it every day after school. I <span class="hi">don't like</span> shopping — it's boring! But I love watching movies. My favorite movie is Spider-Man.</p>
+  <p>My best friend is Emma. She is interested in fashion and <strong>art</strong>. She can draw really well and she can speak <strong>French</strong>. She can't swim, but she can cook <span class="hi">amazing food</span>. She doesn't like sports or gaming.</p>
+  <p>Can you sing? What are your interests? Tell me in the comments! — <em>Zoe ☺</em></p>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--pink)">A</div>
+    <h3>Read the text. Write <strong>T</strong> (True) or <strong>F</strong> (False).</h3>
+    <span class="ex-pts-tag">6 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="tf" id="tf1"><div class="tf-num">1</div><div class="tf-q">Zoe is from Auckland, New Zealand.</div><div class="tf-btns"><button class="tf-b T" onclick="doTF(this,'T','T','tf1')">T</button><button class="tf-b F" onclick="doTF(this,'F','T','tf1')">F</button></div><div class="tf-icon"></div></div>
+    <div class="tf" id="tf2"><div class="tf-num">2</div><div class="tf-q">Zoe can dance.</div><div class="tf-btns"><button class="tf-b T" onclick="doTF(this,'T','F','tf2')">T</button><button class="tf-b F" onclick="doTF(this,'F','F','tf2')">F</button></div><div class="tf-icon"></div></div>
+    <div class="tf" id="tf3"><div class="tf-num">3</div><div class="tf-q">Zoe's favorite game is The Sims.</div><div class="tf-btns"><button class="tf-b T" onclick="doTF(this,'T','F','tf3')">T</button><button class="tf-b F" onclick="doTF(this,'F','F','tf3')">F</button></div><div class="tf-icon"></div></div>
+    <div class="tf" id="tf4"><div class="tf-num">4</div><div class="tf-q">Emma likes sports and gaming.</div><div class="tf-btns"><button class="tf-b T" onclick="doTF(this,'T','F','tf4')">T</button><button class="tf-b F" onclick="doTF(this,'F','F','tf4')">F</button></div><div class="tf-icon"></div></div>
+    <div class="tf" id="tf5"><div class="tf-num">5</div><div class="tf-q">Zoe can play the piano.</div><div class="tf-btns"><button class="tf-b T" onclick="doTF(this,'T','T','tf5')">T</button><button class="tf-b F" onclick="doTF(this,'F','T','tf5')">F</button></div><div class="tf-icon"></div></div>
+    <div class="tf" id="tf6"><div class="tf-num">6</div><div class="tf-q">Emma can speak French.</div><div class="tf-btns"><button class="tf-b T" onclick="doTF(this,'T','T','tf6')">T</button><button class="tf-b F" onclick="doTF(this,'F','T','tf6')">F</button></div><div class="tf-icon"></div></div>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--pink)">B</div>
+    <h3>Read again. Complete the sentences using information from the text.</h3>
+    <span class="ex-pts-tag">8 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="inst">Go back to the text. Write 1–3 words maximum per blank.</div>
+    <div class="fl"><div class="fn">1</div> Zoe is <input class="b sm" data-a="14" data-ex="2b" placeholder="..."> years old.</div>
+    <div class="fl"><div class="fn">2</div> Her favorite singer is <input class="b lg" data-a="ed sheeran" data-ex="2b" placeholder="...">.</div>
+    <div class="fl"><div class="fn">3</div> Zoe can play the <input class="b" data-a="piano" data-ex="2b" placeholder="...">.</div>
+    <div class="fl"><div class="fn">4</div> Zoe's favorite game is <input class="b" data-a="minecraft" data-ex="2b" placeholder="...">.</div>
+    <div class="fl"><div class="fn">5</div> Zoe doesn't like <input class="b" data-a="shopping" data-ex="2b" placeholder="...">. It's boring!</div>
+    <div class="fl"><div class="fn">6</div> Emma is interested in fashion and <input class="b sm" data-a="art" data-ex="2b" placeholder="...">.</div>
+    <div class="fl"><div class="fn">7</div> Emma can speak <input class="b" data-a="french" data-ex="2b" placeholder="...">.</div>
+    <div class="fl"><div class="fn">8</div> Emma can't <input class="b sm" data-a="swim" data-ex="2b" placeholder="...">.</div>
+    <button class="chk pink" onclick="chkEx(this,'2b')">✅ Check</button>
+    <div class="fb" id="2b-fb"></div>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--pink)">C</div>
+    <h3>Find the <span class="hi" style="background:#FEF3C7">highlighted expressions</span> in the text. Choose the best meaning.</h3>
+    <span class="ex-pts-tag">4 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="mc" data-sec="2c">
+      <div class="mc-q">1. <strong>"lots of interests"</strong> — what does this mean?</div>
+      <div class="mc-opts">
+        <button class="mc-opt" onclick="cho(this,false)">a few activities she likes</button>
+        <button class="mc-opt" onclick="cho(this,true)">many activities she enjoys</button>
+        <button class="mc-opt" onclick="cho(this,false)">no activities she enjoys</button>
+      </div>
+    </div>
+    <div class="mc" data-sec="2c">
+      <div class="mc-q">2. <strong>"really funny"</strong> — this means...</div>
+      <div class="mc-opts">
+        <button class="mc-opt" onclick="cho(this,false)">a little bit funny</button>
+        <button class="mc-opt" onclick="cho(this,false)">not funny at all</button>
+        <button class="mc-opt" onclick="cho(this,true)">very funny</button>
+      </div>
+    </div>
+    <div class="mc" data-sec="2c">
+      <div class="mc-q">3. <strong>"don't like"</strong> — Zoe says "I don't like shopping." This means...</div>
+      <div class="mc-opts">
+        <button class="mc-opt" onclick="cho(this,false)">she loves shopping</button>
+        <button class="mc-opt" onclick="cho(this,true)">she doesn't enjoy shopping</button>
+        <button class="mc-opt" onclick="cho(this,false)">she never shops</button>
+      </div>
+    </div>
+    <div class="mc" data-sec="2c">
+      <div class="mc-q">4. <strong>"amazing food"</strong> — Emma cooks "amazing food". This means...</div>
+      <div class="mc-opts">
+        <button class="mc-opt" onclick="cho(this,false)">just OK food</button>
+        <button class="mc-opt" onclick="cho(this,false)">bad food</button>
+        <button class="mc-opt" onclick="cho(this,true)">fantastic, delicious food</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3 · GRAMMAR: like -->
+<div class="section-div">
+  <div class="sec-num" style="color:var(--green)">3</div>
+  <div class="sec-info">
+    <h2 style="color:var(--green-d)">Grammar · <em>like</em></h2>
+    <p>I like / I don't like · Do you like…? · Yes, I do / No, I don't</p>
+  </div>
+  <div class="sec-pts"><strong style="color:var(--green)">16</strong><span>points</span></div>
+</div>
+
+
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--green)">B</div>
+    <h3>Complete the questions with <em>Do</em> or <em>Does</em>. Then complete the short answer.</h3>
+    <span class="ex-pts-tag">6 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="inst">The ✓ or ✗ symbol tells you whether the answer is YES or NO.</div>
+    <div class="fl" style="flex-wrap:wrap;align-items:flex-start;gap:8px">
+      <div class="fn">1</div>
+      <span style="font-weight:700">Q:</span> <input class="b sm" data-a="do" data-ex="3b" placeholder="..."> you like gaming? &nbsp;&nbsp;
+      <span style="font-weight:700">Answer (✓):</span> Yes, I <input class="b sm" data-a="do" data-ex="3b" placeholder="...">.
+    </div>
+    <div class="fl" style="flex-wrap:wrap;align-items:flex-start;gap:8px">
+      <div class="fn">2</div>
+      <span style="font-weight:700">Q:</span> <input class="b sm" data-a="do" data-ex="3b" placeholder="..."> you like shopping? &nbsp;&nbsp;
+      <span style="font-weight:700">Answer (✗):</span> No, I <input class="b sm" data-a="don't" data-ex="3b" placeholder="...">.
+    </div>
+    <div class="fl" style="flex-wrap:wrap;align-items:flex-start;gap:8px">
+      <div class="fn">3</div>
+      <span style="font-weight:700">Q:</span> <input class="b sm" data-a="does" data-ex="3b" placeholder="..."> she like music? &nbsp;&nbsp;
+      <span style="font-weight:700">Answer (✓):</span> Yes, she <input class="b sm" data-a="does" data-ex="3b" placeholder="...">.
+    </div>
+    <button class="chk green" onclick="chkEx(this,'3b')">✅ Check</button>
+    <div class="fb" id="3b-fb"></div>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--green)">C</div>
+    <h3>Choose the sentence that is grammatically correct.</h3>
+    <span class="ex-pts-tag">4 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="mc" data-sec="3c">
+      <div class="mc-q">1. Choose the correct sentence:</div>
+      <div class="mc-opts" style="flex-direction:column">
+        <button class="mc-opt" onclick="cho(this,false)">a) I shopping like don't.</button>
+        <button class="mc-opt" onclick="cho(this,true)">b) I don't like shopping.</button>
+        <button class="mc-opt" onclick="cho(this,false)">c) I don't shopping like.</button>
+      </div>
+    </div>
+    <div class="mc" data-sec="3c">
+      <div class="mc-q">2. Choose the correct sentence:</div>
+      <div class="mc-opts" style="flex-direction:column">
+        <button class="mc-opt" onclick="cho(this,true)">a) Do you like music?</button>
+        <button class="mc-opt" onclick="cho(this,false)">b) You like music do?</button>
+        <button class="mc-opt" onclick="cho(this,false)">c) Like you music?</button>
+      </div>
+    </div>
+    <div class="mc" data-sec="3c">
+      <div class="mc-q">3. Choose the correct sentence:</div>
+      <div class="mc-opts" style="flex-direction:column">
+        <button class="mc-opt" onclick="cho(this,false)">a) Sports she like doesn't.</button>
+        <button class="mc-opt" onclick="cho(this,false)">b) She like doesn't sports.</button>
+        <button class="mc-opt" onclick="cho(this,true)">c) She doesn't like sports.</button>
+      </div>
+    </div>
+    <div class="mc" data-sec="3c">
+      <div class="mc-q">4. Choose the correct sentence:</div>
+      <div class="mc-opts" style="flex-direction:column">
+        <button class="mc-opt" onclick="cho(this,true)">a) He likes gaming a lot.</button>
+        <button class="mc-opt" onclick="cho(this,false)">b) He gaming likes a lot.</button>
+        <button class="mc-opt" onclick="cho(this,false)">c) He like gaming a lot.</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4 · GRAMMAR: can/can't -->
+<div class="section-div">
+  <div class="sec-num" style="color:var(--purple)">4</div>
+  <div class="sec-info">
+    <h2 style="color:var(--purple-d)">Grammar · <em>can / can't</em></h2>
+    <p>Abilities · Affirmative · Negative · Questions</p>
+  </div>
+  <div class="sec-pts"><strong style="color:var(--purple)">14</strong><span>points</span></div>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--purple)">A</div>
+    <h3>Look at the abilities chart. Complete the sentences with <em>can</em> or <em>can't</em>.</h3>
+    <span class="ex-pts-tag">6 pts</span>
+  </div>
+  <div class="ex-body">
+    <table class="ability-chart">
+      <thead>
+        <tr>
+          <th></th>
+          <th>🏊 swim</th>
+          <th>🍳 cook</th>
+          <th>🎤 sing</th>
+          <th>✏️ draw</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mia</td>
+          <td><span class="can-y">✓</span></td>
+          <td><span class="can-n">✗</span></td>
+          <td><span class="can-y">✓</span></td>
+          <td><span class="can-n">✗</span></td>
+        </tr>
+        <tr>
+          <td>Tom</td>
+          <td><span class="can-n">✗</span></td>
+          <td><span class="can-y">✓</span></td>
+          <td><span class="can-y">✓</span></td>
+          <td><span class="can-y">✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="fl"><div class="fn">1</div> Mia <input class="b sm" data-a="can" data-ex="4a" placeholder="..."> swim.</div>
+    <div class="fl"><div class="fn">2</div> Mia <input class="b sm" data-a="can't" data-ex="4a" placeholder="..."> cook.</div>
+    <div class="fl"><div class="fn">3</div> Tom <input class="b sm" data-a="can" data-ex="4a" placeholder="..."> draw.</div>
+    <div class="fl"><div class="fn">4</div> Tom <input class="b sm" data-a="can't" data-ex="4a" placeholder="..."> swim.</div>
+    <div class="fl"><div class="fn">5</div> Mia and Tom <input class="b sm" data-a="can" data-ex="4a" placeholder="..."> sing.</div>
+    <div class="fl"><div class="fn">6</div> Mia <input class="b sm" data-a="can't" data-ex="4a" placeholder="..."> draw.</div>
+    <button class="chk purple" onclick="chkEx(this,'4a')">✅ Check</button>
+    <div class="fb" id="4a-fb"></div>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--purple)">B</div>
+    <h3>Complete the <em>Can</em> question and its short answer. Use the ✓ / ✗ symbol as a guide.</h3>
+    <span class="ex-pts-tag">8 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="inst">Write <em>Can</em> for the question. Write <em>can</em> or <em>can't</em> for the answer.</div>
+    <div class="fl" style="flex-wrap:wrap;align-items:flex-start;gap:8px">
+      <div class="fn">1</div>
+      <span style="font-weight:700">Q:</span> <input class="b sm" data-a="can" data-ex="4b" placeholder="..."> you speak Japanese? &nbsp;&nbsp;
+      <span style="font-weight:700">Answer (✗):</span> No, I <input class="b sm" data-a="can't" data-ex="4b" placeholder="...">.
+    </div>
+    <div class="fl" style="flex-wrap:wrap;align-items:flex-start;gap:8px">
+      <div class="fn">2</div>
+      <span style="font-weight:700">Q:</span> <input class="b sm" data-a="can" data-ex="4b" placeholder="..."> she dance? &nbsp;&nbsp;
+      <span style="font-weight:700">Answer (✓):</span> Yes, she <input class="b sm" data-a="can" data-ex="4b" placeholder="...">.
+    </div>
+    <div class="fl" style="flex-wrap:wrap;align-items:flex-start;gap:8px">
+      <div class="fn">3</div>
+      <span style="font-weight:700">Q:</span> <input class="b sm" data-a="can" data-ex="4b" placeholder="..."> he cook? &nbsp;&nbsp;
+      <span style="font-weight:700">Answer (✓):</span> Yes, he <input class="b sm" data-a="can" data-ex="4b" placeholder="...">.
+    </div>
+    <div class="fl" style="flex-wrap:wrap;align-items:flex-start;gap:8px">
+      <div class="fn">4</div>
+      <span style="font-weight:700">Q:</span> <input class="b sm" data-a="can" data-ex="4b" placeholder="..."> they swim? &nbsp;&nbsp;
+      <span style="font-weight:700">Answer (✗):</span> No, they <input class="b sm" data-a="can't" data-ex="4b" placeholder="...">.
+    </div>
+    <button class="chk purple" onclick="chkEx(this,'4b')">✅ Check</button>
+    <div class="fb" id="4b-fb"></div>
+  </div>
+</div>
+
+<!-- SECTION 5 · WRITING -->
+<div class="section-div">
+  <div class="sec-num" style="color:var(--amber)">5</div>
+  <div class="sec-info">
+    <h2 style="color:var(--amber-d)">Writing</h2>
+    <p>Sentence ordering · Free paragraph writing</p>
+  </div>
+  <div class="sec-pts"><strong style="color:var(--amber)">6</strong><span>points</span></div>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--amber)">A</div>
+    <h3>Put the words in the correct order to make a sentence. Click the words in order, then check!</h3>
+    <span class="ex-pts-tag">3 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="inst">Click words to build the sentence. Click a placed word to remove it. Then press Check for each sentence.</div>
+
+    <div class="reorder-q" id="rq1">
+      <div class="reorder-num">Sentence 1</div>
+      <div class="reorder-chips">
+        <span class="rchip" onclick="placeWord(this,'rq1')">I</span>
+        <span class="rchip" onclick="placeWord(this,'rq1')">don't</span>
+        <span class="rchip" onclick="placeWord(this,'rq1')">like</span>
+        <span class="rchip" onclick="placeWord(this,'rq1')">gaming.</span>
+        <span class="rchip" onclick="placeWord(this,'rq1')">at</span>
+        <span class="rchip" onclick="placeWord(this,'rq1')">all</span>
+      </div>
+      <div class="answer-line" id="rq1-ans" onclick="removeWord(event,'rq1')"></div>
+      <button class="chk amber" style="margin-top:6px;padding:7px 16px;font-size:12px" onclick="checkReorder('rq1','I don\'t like gaming at all','5',this)">🔍 Check</button>
+      <div class="fb" id="rq1-fb"></div>
+    </div>
+
+    <div class="reorder-q" id="rq2">
+      <div class="reorder-num">Sentence 2</div>
+      <div class="reorder-chips">
+        <span class="rchip" onclick="placeWord(this,'rq2')">Can</span>
+        <span class="rchip" onclick="placeWord(this,'rq2')">you</span>
+        <span class="rchip" onclick="placeWord(this,'rq2')">speak</span>
+        <span class="rchip" onclick="placeWord(this,'rq2')">Japanese?</span>
+        <span class="rchip" onclick="placeWord(this,'rq2')">French</span>
+        <span class="rchip" onclick="placeWord(this,'rq2')">or</span>
+      </div>
+      <div class="answer-line" id="rq2-ans" onclick="removeWord(event,'rq2')"></div>
+      <button class="chk amber" style="margin-top:6px;padding:7px 16px;font-size:12px" onclick="checkReorder('rq2','Can you speak French or Japanese?','5',this)">🔍 Check</button>
+      <div class="fb" id="rq2-fb"></div>
+    </div>
+
+    <div class="reorder-q" id="rq3">
+      <div class="reorder-num">Sentence 3</div>
+      <div class="reorder-chips">
+        <span class="rchip" onclick="placeWord(this,'rq3')">She</span>
+        <span class="rchip" onclick="placeWord(this,'rq3')">can</span>
+        <span class="rchip" onclick="placeWord(this,'rq3')">dance</span>
+        <span class="rchip" onclick="placeWord(this,'rq3')">really</span>
+        <span class="rchip" onclick="placeWord(this,'rq3')">well.</span>
+        <span class="rchip" onclick="placeWord(this,'rq3')">sing</span>
+        <span class="rchip" onclick="placeWord(this,'rq3')">and</span>
+      </div>
+      <div class="answer-line" id="rq3-ans" onclick="removeWord(event,'rq3')"></div>
+      <button class="chk amber" style="margin-top:6px;padding:7px 16px;font-size:12px" onclick="checkReorder('rq3','She can sing and dance really well.','5',this)">🔍 Check</button>
+      <div class="fb" id="rq3-fb"></div>
+    </div>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="ex-hd">
+    <div class="ex-letter" style="background:var(--amber)">B</div>
+    <h3>Write 5–7 sentences about YOUR interests and abilities. Use Unit 4 grammar!</h3>
+    <span class="ex-pts-tag">3 pts</span>
+  </div>
+  <div class="ex-body">
+    <div class="inst">Use vocabulary and grammar from Unit 4. Include at least ONE of each structure below.</div>
+    <div style="background:var(--amber-l);border:1.5px dashed var(--amber);border-radius:10px;padding:13px 16px;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--amber-d);line-height:2;">
+      💡 <strong>Checklist (1 pt per structure used correctly):</strong><br>
+      ☐ &nbsp;<em>I like / I don't like</em> + interest word (e.g. I like gaming. / I don't like fashion.)<br>
+      ☐ &nbsp;<em>I can / I can't</em> + ability verb (e.g. I can swim. / I can't cook.)<br>
+      ☐ &nbsp;<em>Do you like...?</em> or <em>Can you...?</em> — a question for the reader
+    </div>
+    <textarea id="writing-5b" rows="7" placeholder="I like music. My favorite singer is... I can play the guitar but I can't... Do you like...? Can you...?"></textarea>
+    <p class="note">👩‍🏫 Teacher: award 1 pt per correct grammar structure used (checklist above). Maximum 3 pts.</p>
+  </div>
+</div>
+
+<!-- FINAL SCORE -->
+<div class="final">
+  <h3>🏆 Score so far</h3>
+  <div class="final-score" id="total-disp2">0</div>
+  <div class="final-out">out of 70 points (auto-graded sections)</div>
+  <div class="grade-row">
+    <span class="gchip" data-min="63" data-max="70">63–70 · Excellent ⭐⭐⭐</span>
+    <span class="gchip" data-min="49" data-max="62">49–62 · Very Good ⭐⭐</span>
+    <span class="gchip" data-min="35" data-max="48">35–48 · Good ⭐</span>
+    <span class="gchip" data-min="21" data-max="34">21–34 · Keep practicing 💪</span>
+    <span class="gchip" data-min="0" data-max="20">0–20 · Review needed 📖</span>
+  </div>
+</div>
+
+<!-- SUBMIT -->
+<div class="submit-wrap">
+  <h3>📤 Send exam to teacher</h3>
+  <p>Make sure you've written your full name at the top before sending!</p>
+  <button class="submit-btn" id="submit-btn" onclick="submitExam()">✉️ Send my exam</button>
+  <div class="submit-status" id="submit-status"></div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+  // ══════════════════════════════════════════════════════
+  //  ANTI-CHEAT SYSTEM — 2 warnings before suspension
+  // ══════════════════════════════════════════════════════
+  const STORAGE_KEY  = 'exam_u4_suspended';
+  const WARN_KEY     = 'exam_u4_warnings';
+  const MAX_WARNINGS = 4;   // ← 2 advertencias antes de suspender
+
+  let examLocked    = false;
+  let titleInterval = null;
+  let originalTitle = document.title;
+
+  // ── On page load: check if already suspended ─────────
+  window.addEventListener('DOMContentLoaded', function() {
+    const suspendedData = localStorage.getItem(STORAGE_KEY);
+    if (suspendedData) {
+      showSuspendedScreen(JSON.parse(suspendedData));
+    }
+  });
+
+  // ── Detect tab switch / window blur ──────────────────
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden && !examLocked) handleViolation();
+  });
+
+  window.addEventListener('blur', function() {
+    if (!examLocked) handleViolation();
+  });
+
+  // ── Handle violation ──────────────────────────────────
+  function handleViolation() {
+    if (examLocked) return;
+    let warnings = parseInt(localStorage.getItem(WARN_KEY) || '0');
+    warnings++;
+    localStorage.setItem(WARN_KEY, warnings);
+
+    if (warnings > MAX_WARNINGS) {
+      // 3rd offence → suspend immediately
+      triggerSuspension();
+    } else {
+      // Show warning modal (1st or 2nd offence)
+      showWarningModal(warnings);
+    }
+  }
+
+  function showWarningModal(n) {
+    const isLast = (n === MAX_WARNINGS);
+
+    // Icon
+    document.getElementById('warn-icon').textContent = isLast ? '🚨' : '⚠️';
+
+    // Title
+    const title = document.getElementById('warn-title');
+    title.textContent = isLast ? '¡Última advertencia!' : '¡Advertencia!';
+    title.className = isLast ? 'w2' : 'w1';
+
+    // Dot indicator
+    for (let i = 1; i <= MAX_WARNINGS; i++) {
+      const dot = document.getElementById('dot' + i);
+      if (dot) {
+        dot.className = 'warn-dot' + (i <= n ? (isLast ? ' used w2' : ' used w1') : '');
+      }
+    }
+
+    // Badge
+    const badge = document.getElementById('warn-count-badge');
+    badge.textContent = 'Advertencia ' + n + ' de ' + MAX_WARNINGS;
+    badge.className = 'warn-count ' + (isLast ? 'w2' : 'w1');
+
+    // Body text
+    document.getElementById('warn-body').innerHTML = isLast
+      ? 'Volviste a salir de la pestaña del examen.<br>Esta es tu <strong>última oportunidad</strong>.'
+      : 'Saliste de la pestaña del examen.<br>Esto <strong>no está permitido</strong> durante la evaluación.';
+
+    // Last-chance red box
+    document.getElementById('warn-last-msg').style.display = isLast ? 'block' : 'none';
+
+    // Button
+    const btn = document.getElementById('warn-close-btn');
+    btn.className = 'warn-btn ' + (isLast ? 'w2' : 'w1');
+    btn.textContent = isLast
+      ? '⚠️ Entendido — esta es mi última oportunidad'
+      : 'Entendido — volver al examen';
+
+    flashTitle(isLast ? '🚨 ÚLTIMA ADVERTENCIA — Regresa al examen' : '⚠️ ¡ADVERTENCIA! Regresa al examen');
+    document.getElementById('warn-modal').classList.add('show');
+  }
+
+  function closeWarning() {
+    document.getElementById('warn-modal').classList.remove('show');
+    stopTitleFlash();
+    document.title = originalTitle;
+  }
+
+  // ── Trigger permanent suspension ─────────────────────
+  function triggerSuspension() {
+    examLocked = true;
+    const name = document.getElementById('student-name')?.value?.trim() || '(sin nombre)';
+    const cls  = document.getElementById('student-class')?.value?.trim() || '(sin clase)';
+    const now  = new Date().toLocaleString('es-BO', { dateStyle:'short', timeStyle:'medium' });
+    const info = { name, class: cls, time: now };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(info));
+    localStorage.removeItem(WARN_KEY);
+    showSuspendedScreen(info);
+  }
+
+  function showSuspendedScreen(info) {
+    examLocked = true;
+    document.querySelectorAll('input, textarea, button, .mc-opt, .tf-b, .mi, .rchip')
+      .forEach(el => { el.disabled = true; el.style.pointerEvents = 'none'; });
+    document.getElementById('sus-name').textContent  = info.name  || '(sin nombre)';
+    document.getElementById('sus-class').textContent = info.class || '(sin clase)';
+    document.getElementById('sus-time').textContent  = info.time  || '—';
+    document.getElementById('suspended-screen').classList.add('show');
+    stopTitleFlash();
+    flashTitle('🚫 EXAMEN SUSPENDIDO');
+    document.body.style.overflow = 'hidden';
+  }
+
+  // ── Tab title flash ───────────────────────────────────
+  function flashTitle(msg) {
+    stopTitleFlash();
+    let toggle = false;
+    titleInterval = setInterval(function() {
+      document.title = toggle ? msg : originalTitle;
+      toggle = !toggle;
+    }, 900);
+  }
+
+  function stopTitleFlash() {
+    if (titleInterval) { clearInterval(titleInterval); titleInterval = null; }
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  ⬇  PROFESOR: PEGA AQUÍ la URL de Google Apps Script
+  // ══════════════════════════════════════════════════════
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzS31SrXR1glRQcYG1BVyQdrirBEksxnS6Kma6q8GaH4vva7gcl2sKRymn2b8PgZXhE/exec';
+  // ══════════════════════════════════════════════════════
+
+  let total = 0;
+  const MAX = 70;
+  const secScore = {'1':0,'2':0,'3':0,'4':0,'5':0};
+
+  function upd(n, sec){
+    total += n;
+    total = Math.max(0, total);
+    if(sec) secScore[sec] = (secScore[sec]||0) + n;
+    const pct = Math.min(100, Math.round(total/MAX*100));
+    document.getElementById('prog').style.width = pct+'%';
+    document.getElementById('pts-disp').textContent = total+' / '+MAX;
+    document.getElementById('total-disp').textContent = total;
+    document.getElementById('total-disp2').textContent = total;
+    document.querySelectorAll('.gchip').forEach(c=>{
+      c.classList.toggle('on', total >= +c.dataset.min && total <= +c.dataset.max);
+    });
+  }
+
+  function chkEx(btn, id){
+    const body = btn.closest('.ex-body');
+    const inputs = body.querySelectorAll('input[data-a]');
+    let ok=0;
+    const sec = id.charAt(0);
+    inputs.forEach(inp=>{
+      const ans = (inp.dataset.a||'').toLowerCase().trim();
+      const val = inp.value.toLowerCase().trim();
+      const correct = val === ans || ans.split('/').map(s=>s.trim()).includes(val);
+      inp.classList.toggle('ok', correct && val!=='');
+      inp.classList.toggle('no', !correct && val!=='');
+      if(correct) ok++;
+    });
+    const tot = inputs.length;
+    const fb = document.getElementById(id+'-fb');
+    fb.classList.add('show');
+    if(ok === tot && tot > 0){
+      fb.className='fb show good';
+      fb.textContent='🎉 Perfect! '+ok+'/'+tot;
+    } else {
+      fb.className='fb show bad';
+      fb.textContent='💪 '+ok+'/'+tot+' correct — check the red ones!';
+    }
+    upd(ok, sec);
+    btn.disabled = true;
+  }
+
+  function cho(btn, isOk){
+    const g = btn.closest('.mc-opts');
+    g.querySelectorAll('.mc-opt').forEach(b=>{ b.classList.remove('ok','no','rev'); b.disabled=false; });
+    if(isOk){ btn.classList.add('ok'); }
+    else { btn.classList.add('no'); g.querySelectorAll('.mc-opt').forEach(b=>{ if(b!==btn) b.classList.add('rev'); }); }
+    g.querySelectorAll('.mc-opt').forEach(b=>b.disabled=true);
+    const mc = btn.closest('.mc');
+    const sec = mc && mc.dataset.sec ? mc.dataset.sec.charAt(0) : '0';
+    if(isOk) upd(1, sec);
+  }
+
+  function doTF(btn, chosen, correct, rowId){
+    const row = document.getElementById(rowId);
+    row.querySelectorAll('.tf-b').forEach(b=>{ b.classList.remove('sel'); b.disabled=true; });
+    btn.classList.add('sel');
+    const icon = row.querySelector('.tf-icon');
+    if(chosen===correct){ row.classList.add('ok'); icon.textContent='✅'; upd(1,'2'); }
+    else { row.classList.add('no'); icon.textContent='❌'; }
+  }
+
+  let selLeft=null, selRight=null;
+  const matchMap = { bL1:'bR3', bL2:'bR2', bL3:'bR1', bL4:'bR5', bL5:'bR4' };
+  function matchGame(el, id){
+    if(el.classList.contains('matched')) return;
+    const isL = id.startsWith('bL');
+    if(isL){ if(selLeft) selLeft.classList.remove('selL'); selLeft=el; el.classList.add('selL'); }
+    else { if(selRight) selRight.classList.remove('selR'); selRight=el; el.classList.add('selR'); }
+    if(selLeft && selRight){
+      const lId=selLeft.dataset.id, rId=selRight.dataset.id;
+      if(matchMap[lId]===rId){
+        selLeft.classList.remove('selL'); selLeft.classList.add('matched');
+        selRight.classList.remove('selR'); selRight.classList.add('matched');
+        upd(1,'1'); selLeft=null; selRight=null;
+      } else {
+        selLeft.classList.add('wrong'); selRight.classList.add('wrong');
+        const l=selLeft, r=selRight;
+        setTimeout(()=>{ l.classList.remove('selL','wrong'); r.classList.remove('selR','wrong'); }, 900);
+        selLeft=null; selRight=null;
+      }
+    }
+  }
+
+  function placeWord(chip, qId){
+    if(chip.classList.contains('placed')) return;
+    chip.classList.add('placed');
+    const ansDiv = document.getElementById(qId+'-ans');
+    const placed = document.createElement('span');
+    placed.className='placed-chip';
+    placed.textContent=chip.textContent;
+    placed.dataset.src=chip.textContent;
+    ansDiv.classList.add('has');
+    ansDiv.appendChild(placed);
+  }
+  function removeWord(e, qId){
+    const chip = e.target.closest('.placed-chip');
+    if(!chip) return;
+    const word = chip.dataset.src;
+    const ansDiv = document.getElementById(qId+'-ans');
+    chip.remove();
+    if(!ansDiv.querySelector('.placed-chip')) ansDiv.classList.remove('has');
+    document.getElementById(qId).querySelectorAll('.rchip').forEach(c=>{
+      if(c.textContent===word && c.classList.contains('placed')) c.classList.remove('placed');
+    });
+  }
+
+  function checkReorder(qId, correctStr, sec, btn){
+    const ansDiv = document.getElementById(qId+'-ans');
+    const placed = [...ansDiv.querySelectorAll('.placed-chip')].map(c=>c.textContent.trim());
+    const isOk = placed.join(' ') === correctStr;
+    btn.disabled = true;
+    const fb = document.getElementById(qId+'-fb');
+    fb.classList.add('show');
+    if(isOk){
+      fb.className='fb show good';
+      fb.textContent='🎉 Correct!';
+      upd(1, sec);
+    } else {
+      fb.className='fb show bad';
+      fb.textContent='❌ Not quite. Correct answer: '+correctStr;
+    }
+  }
+
+  function collectAnswers(){
+    const answers = {};
+    function getMC(sel){
+      return [...document.querySelectorAll(sel)].map((mc,i)=>{
+        const q = mc.querySelector('.mc-q')?.textContent?.substring(0,45)||('Q'+(i+1));
+        const sel2 = mc.querySelector('.mc-opt.ok,.mc-opt.no');
+        const ok = sel2?.classList.contains('ok');
+        return q+' → '+(sel2 ? sel2.textContent.trim().substring(0,30)+(ok?' ✅':' ❌') : '(sin resp.)');
+      }).join(' | ');
+    }
+    answers['1a_interests'] = [...document.querySelectorAll('input[data-ex="1a"]')].map(i=>i.value||'_').join(' / ');
+    const matched4 = [...document.querySelectorAll('.mi.matched')].map(m=>m.textContent.trim());
+    answers['1b_match'] = matched4.join(' | ')||'(sin completar)';
+    answers['1c_mc'] = getMC('.mc[data-sec="1c"]');
+    const tfRes = ['tf1','tf2','tf3','tf4','tf5','tf6'].map(id=>{
+      const row=document.getElementById(id);
+      const q = row?.querySelector('.tf-q')?.textContent?.substring(0,35)||id;
+      const sel=row?.querySelector('.tf-b.sel');
+      const icon=row?.querySelector('.tf-icon')?.textContent||'';
+      return q.trim()+' → '+(sel?sel.textContent:'?')+icon;
+    });
+    answers['2a_tf'] = tfRes.join(' | ');
+    answers['2b_inputs'] = [...document.querySelectorAll('input[data-ex="2b"]')].map(i=>i.value||'_').join(' / ');
+    answers['2c_mc'] = getMC('.mc[data-sec="2c"]');
+    answers['3a_inputs'] = [...document.querySelectorAll('input[data-ex="3a"]')].map(i=>i.value||'_').join(' / ');
+    answers['3b_inputs'] = [...document.querySelectorAll('input[data-ex="3b"]')].map(i=>i.value||'_').join(' / ');
+    answers['3c_mc'] = getMC('.mc[data-sec="3c"]');
+    answers['4a_inputs'] = [...document.querySelectorAll('input[data-ex="4a"]')].map(i=>i.value||'_').join(' / ');
+    answers['4b_inputs'] = [...document.querySelectorAll('input[data-ex="4b"]')].map(i=>i.value||'_').join(' / ');
+    const r1=[...document.querySelectorAll('#rq1-ans .placed-chip')].map(c=>c.textContent).join(' ');
+    const r2=[...document.querySelectorAll('#rq2-ans .placed-chip')].map(c=>c.textContent).join(' ');
+    const r3=[...document.querySelectorAll('#rq3-ans .placed-chip')].map(c=>c.textContent).join(' ');
+    answers['5a_reorder'] = `S1:"${r1}" | S2:"${r2}" | S3:"${r3}"`;
+    answers['5b_writing'] = document.getElementById('writing-5b')?.value||'';
+    return answers;
+  }
+
+  function submitExam(){
+    const name  = document.getElementById('student-name').value.trim();
+    const date  = document.getElementById('student-date').value.trim();
+    const cls   = document.getElementById('student-class').value.trim();
+    const statusEl = document.getElementById('submit-status');
+    const btn   = document.getElementById('submit-btn');
+    if(!name){
+      alert('⚠️ Por favor escribe tu nombre completo antes de enviar.');
+      document.getElementById('student-name').focus();
+      return;
+    }
+    if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL==='PEGAR_URL_AQUI'){
+      statusEl.className='submit-status error';
+      statusEl.style.display='block';
+      statusEl.textContent='⚙️ El profesor aún no configuró la URL de envío. Avísale.';
+      return;
+    }
+    btn.disabled=true;
+    btn.textContent='⏳ Enviando...';
+    statusEl.className='submit-status sending';
+    statusEl.style.display='block';
+    statusEl.textContent='📡 Enviando tu examen, espera un momento...';
+    const payload = {
+      name, date, class: cls, total,
+      sec1: secScore['1']||0, sec2: secScore['2']||0,
+      sec3: secScore['3']||0, sec4: secScore['4']||0,
+      sec5: secScore['5']||0,
+      answers: collectAnswers()
+    };
+    fetch(APPS_SCRIPT_URL, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    })
+    .then(()=>{
+      statusEl.className='submit-status sent';
+      statusEl.textContent='🎉 ¡Examen enviado correctamente! Bien hecho, '+name+' 👏';
+      btn.textContent='✅ Enviado';
+    })
+    .catch(err=>{
+      btn.disabled=false;
+      btn.textContent='✉️ Send my exam';
+      statusEl.className='submit-status error';
+      statusEl.textContent='❌ Error al enviar. Verifica tu conexión o avisa al profesor.';
+      console.error(err);
+    });
+  }
+</script>
+</body>
+</html>
